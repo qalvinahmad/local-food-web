@@ -1,0 +1,19 @@
+{
+  "name": "jajan-web",
+  "version": "1.0.0",
+  "description": "Jajan web application",
+  "scripts": {
+    "start": "serve -s . -p 3000",
+    "install-deps": "npm install",
+    "dev": "serve -s . -p 3000",
+    "vercel-build": "echo 'Build step complete'",
+    "build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "serve": "^14.2.1"
+  },
+  "devDependencies": {},
+  "keywords": ["jajan", "food", "semarang"],
+  "author": "",
+  "license": "ISC"
+}
