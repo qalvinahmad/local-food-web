@@ -1,6 +1,5 @@
 // Get DOM elements
 const slides = document.querySelectorAll('.slide');
-const progressBars = document.querySelectorAll('.progress');
 const prevBtn = document.querySelector('.prev-btn');
 const nextBtn = document.querySelector('.next-btn');
 
@@ -42,9 +41,6 @@ const showSlide = (index) => {
     if (currentProgressBars[currentSlide]) {
         currentProgressBars[currentSlide].classList.add('active');
     }
-    
-    // Log for debugging
-    console.log(`Showing slide ${currentSlide + 1} of ${slides.length}`);
 }
 
 // Function to go to next slide
@@ -99,25 +95,6 @@ nextBtn.addEventListener('click', () => {
     startAutoplay();
 });
 
-// Progress bar click handling
-progressBars.forEach((progress, index) => {
-    progress.addEventListener('click', () => {
-        showSlide(index);
-        stopAutoplay();
-        startAutoplay();
-    });
-});
-
-// Watch video button click handling
-document.querySelectorAll('.detail-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        // Add your video playing logic here
-        console.log(`Playing video: ${btn.dataset.video}`);
-        stopAutoplay();
-        startAutoplay();
-    });
-});
-
 // Add keyboard event listener
 document.addEventListener('keydown', handleKeyPress);
 
@@ -151,6 +128,7 @@ document.querySelectorAll('.detail-btn').forEach(btn => {
         // Update modal content
         modal.querySelector('.modal-title').textContent = title;
         modal.querySelector('.food-image').src = imageSrc;
+        modal.querySelector('.food-image').alt = title;
         
         // Update additional info
         const data = modalData[title] || {
@@ -233,13 +211,9 @@ function handleImageErrors() {
   const images = document.querySelectorAll('.animal-image');
   images.forEach(img => {
     img.onerror = function() {
-      // Prevent an infinite error loop if the fallback image is also missing
+      // Sembunyikan gambar yang gagal dimuat agar tidak tampil ikon rusak
       this.onerror = null;
-      // Ganti dengan placeholder image jika gambar rusak
-      this.src = 'assets/images/placeholder.png';
-      // Atau gunakan URL placeholder online
-      // this.src = 'https://via.placeholder.com/300';
-      console.log(`Error loading image: ${this.src}`);
+      this.style.visibility = 'hidden';
     };
   });
 }
@@ -278,8 +252,10 @@ function generateProgressBars() {
   
   // Create new progress bars based on actual slide count
   for (let i = 0; i < slideCount; i++) {
-    const progressBar = document.createElement('div');
+    const progressBar = document.createElement('button');
+    progressBar.type = 'button';
     progressBar.classList.add('progress');
+    progressBar.setAttribute('aria-label', `Slide ${i + 1}`);
     progressBar.setAttribute('data-index', i); // Add index attribute for easier tracking
     if (i === currentSlide) progressBar.classList.add('active');
     progressBarsContainer.appendChild(progressBar);

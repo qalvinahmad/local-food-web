@@ -1,5 +1,4 @@
-/*========== Google fonts ==========*/
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+/* Poppins is loaded from Google Fonts via <link> in index.html */
 /*========== Main CSS ==========*/
 :root{
   /*======= Main colors =======*/
@@ -282,6 +281,14 @@ body {
   text-decoration: none; /* Menghapus garis bawah */
   opacity: 0.5;
 }
+.social-links img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+.social-links a:focus-visible {
+  opacity: 1;
+}
 .social-links a:hover {
   color: var(--first-color);
   transform: scale(1.2);
@@ -297,6 +304,10 @@ body {
   z-index: 10;
 }
 .nav-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
   color: var(--first-color);
   cursor: pointer;
   font-size: 16px;
@@ -304,7 +315,7 @@ body {
   align-items: center;
   gap: 5px;
   transition: 0.3s;
-  opacity: 0.5;
+  opacity: 0.8; /* raised from 0.5 for text contrast */
 }
 .nav-btn:hover {
   color: var(--first-color);
@@ -336,6 +347,10 @@ body {
 }
 
 .progress {
+  display: block;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
   width: 3px;
   height: 12px; /* Reduced height to fit more indicators */
   background: rgba(255, 255, 255, 0.3);
@@ -362,34 +377,6 @@ body {
   100% {
     transform: scaleY(1);
   }
-}
-/*========== Slide video modal ==========*/
-.video-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
-  opacity: 0;
-  visibility: hidden;
-  transition: 0.3s;
-}
-.video-modal.active {
-  opacity: 1;
-  visibility: visible;
-}
-.close-modal {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  color: var(--first-color);
-  font-size: 30px;
-  cursor: pointer;
 }
 /*========== Media queries (max-width: 990px) ==========*/
 @media screen and (max-width: 990px){
@@ -1463,4 +1450,16 @@ body {
 
 .fade-out {
   opacity: 0;
+}
+
+/*========== Keyboard focus ==========*/
+.nav-btn:focus-visible,
+.detail-btn:focus-visible,
+.modal-close:focus-visible,
+.progress:focus-visible,
+.social-links a:focus-visible,
+.action-button:focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: 4px;
+  opacity: 1;
 }

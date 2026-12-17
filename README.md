@@ -16,14 +16,16 @@ Jajan.cfd is a lightweight static website that showcases 20 local dishes and sna
 - Detail modal per dish (price, opening hours, speciality, address, Google Maps and WhatsApp links); closes with the × button, a click outside, or `Esc`
 - Shortcut links to GoFood, GrabFood and ShopeeFood
 - Responsive layout via CSS media queries (breakpoints from 990px down to 400px)
-- Fallback handler for food images that fail to load
+- Food images that fail to load are hidden instead of showing a broken-image icon
+- Accessible controls: real `<button>` elements with labels for Prev/Next, slide indicators and the modal close button, visible keyboard focus, and the modal is announced as a dialog
+- SEO / sharing: meta description, Open Graph + Twitter card tags, canonical URL and an SVG favicon
 
 > Note: the shop details in `assets/js/modalData.js` (addresses, phone numbers, prices) are sample data.
 
 ## Tech Stack
 
 - HTML5, CSS3, vanilla JavaScript (ES6)
-- [Remix Icon](https://remixicon.com/) and Google Fonts (Poppins) via CDN
+- [Remix Icon](https://remixicon.com/) v4.2.0 (pinned, from cdnjs) and Google Fonts Poppins (weights 300–700, `display=swap`), both loaded with `<link>` tags in `index.html`. Icons are decorative (`aria-hidden`) and every icon sits next to a text label, so the UI still works if the icon CDN is unavailable. No Subresource Integrity hash is set for Remix Icon yet.
 - [`serve`](https://www.npmjs.com/package/serve) for local static hosting
 - Deployed on [Vercel](https://vercel.com/) as a static site
 
@@ -52,9 +54,10 @@ local-food-web/
 │   ├── js/main.js        # Slider, autoplay, keyboard nav, progress bars, modal, preloader
 │   ├── js/modalData.js   # Per-dish details shown in the modal (keyed by slide title)
 │   ├── images/           # bg-*.jpg backgrounds and animal-*.png food cut-outs
-│   └── icons/            # GoFood / GrabFood / ShopeeFood icons
+│   └── icons/            # favicon.svg and GoFood / GrabFood / ShopeeFood icons
 ├── package.json          # npm scripts (serve-based dev server)
-└── vercel.json           # Vercel static build config
+├── vercel.json           # Vercel static build config
+└── LICENSE               # MIT license
 ```
 
 To add a dish, copy a `.slide` block in `index.html` and add an entry with the same title to `modalData` in `assets/js/modalData.js`.
@@ -62,3 +65,15 @@ To add a dish, copy a `.slide` block in `index.html` and add an entry with the s
 ## Deployment
 
 The project is deployed on Vercel using `vercel.json`, which publishes every file with the `@vercel/static` builder — no build output directory is needed. Pushing to the production branch of the connected repository triggers a new deployment.
+
+## Quality checks
+
+```bash
+npx html-validate index.html
+```
+
+The only remaining html-validate findings are `no-inline-style` for the per-slide `background-image` styles, which are kept inline on purpose so each slide stays self-contained. The layout has been checked at 375px and 1280px wide (no horizontal overflow; Prev/Next, keyboard arrows, indicators and the detail modal all work).
+
+## License
+
+Released under the [MIT License](LICENSE) © 2026 Alvin Ahmad (qalvinahmad).
