@@ -171,7 +171,7 @@ document.querySelectorAll('.detail-btn').forEach(btn => {
         modal.querySelector('.speciality').textContent = data.info.speciality;
         modal.querySelector('.location-address').textContent = data.location.address;
         modal.querySelector('.map-link').href = data.location.maps;
-        modal.querySelector('.whatsapp').href = `https://wa.me/${data.whatsapp}`;
+        modal.querySelector('.whatsapp').href = `https://wa.me/${String(data.whatsapp).replace(/\D/g, '')}`;
         
         // Show modal with consistent positioning
         modal.style.display = 'block';
@@ -233,6 +233,8 @@ function handleImageErrors() {
   const images = document.querySelectorAll('.animal-image');
   images.forEach(img => {
     img.onerror = function() {
+      // Prevent an infinite error loop if the fallback image is also missing
+      this.onerror = null;
       // Ganti dengan placeholder image jika gambar rusak
       this.src = 'assets/images/placeholder.png';
       // Atau gunakan URL placeholder online
