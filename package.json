@@ -3,17 +3,24 @@
   "version": "1.0.0",
   "description": "Jajan web application",
   "scripts": {
-    "start": "serve -s . -p 3000",
+    "start": "serve . -p 3000",
     "install-deps": "npm install",
-    "dev": "serve -s . -p 3000",
+    "dev": "serve . -p 3000",
     "vercel-build": "echo 'Build step complete'",
-    "build": "echo 'Build complete'"
+    "build": "echo 'Build complete'",
+    "lint": "html-validate index.html 404.html"
   },
   "dependencies": {
     "serve": "^14.2.1"
   },
-  "devDependencies": {},
-  "keywords": ["jajan", "food", "semarang"],
+  "devDependencies": {
+    "html-validate": "^11.29.0"
+  },
+  "keywords": [
+    "jajan",
+    "food",
+    "semarang"
+  ],
   "author": "Alvin Ahmad (qalvinahmad)",
   "license": "MIT"
 }

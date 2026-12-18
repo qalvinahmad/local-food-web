@@ -1,4 +1,36 @@
-/* Poppins is loaded from Google Fonts via <link> in index.html */
+/*========== Poppins (self-hosted, latin subset, OFL-1.1 - see ../fonts/OFL.txt) ==========*/
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /*========== Main CSS ==========*/
 :root{
   /*======= Main colors =======*/
@@ -76,6 +108,30 @@ body {
   transform: scale(1);
 }
 
+/* Background photo: <img> behaves exactly like background-size: cover; background-position: center */
+.slide-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -1; /* same layer as .slide-overlay, which follows it in the DOM */
+}
+
+/* Let the product <img> stay the flex item, as before it was wrapped in <picture> */
+.slide-content picture {
+  display: contents;
+}
+
+/* Inline SVG icons (Remix Icon, Apache-2.0) sized like the former icon font */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
 .slide.active .slide-img {
   animation: zoomEffect 15s linear infinite;
 }
@@ -147,6 +203,7 @@ body {
 }
 
 .slide.active .slide-category {
+  visibility: visible; /* still transparent until fadeInUp runs */
   animation: fadeInUp 0.8s ease 0.5s forwards;  /* Added 0.5s delay */
 }
 
@@ -177,49 +234,21 @@ body {
   0% {
     opacity: 0;
     transform: translateY(20px);
-    visibility: visible;
   }
   100% {
     opacity: 0.5;
     transform: translateY(0);
-    visibility: visible;
   }
 }
 
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0.5;
-    visibility: visible;
-  }
-}
-
-@keyframes titleZoomFade {
-  0% {
-    opacity: 0;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(0.8);
-  }
-  100% {
-    opacity: 0.5;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
+/* opacity only; the transform comes from titleZoom (filled backwards during its delay)
+   so each property has a single animation and both can run on the compositor */
 @keyframes titleFade {
   0% {
     opacity: 0;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
   }
   100% {
     opacity: 0.5;
-    visibility: visible;
-    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -233,7 +262,8 @@ body {
 }
 
 .slide.active .slide-title {
-  animation: titleFade 0.8s ease 1.5s forwards, titleZoom 15s linear 2.3s infinite;
+  visibility: visible; /* still transparent until titleFade runs */
+  animation: titleFade 0.8s ease 1.5s forwards, titleZoom 15s linear 2.3s infinite backwards;
 }
 
 .slide-description {
@@ -243,11 +273,6 @@ body {
   line-height: 1.6;
   padding: 0 20px;
   opacity: 0.8;
-}
-.read-more {
-  color: var(--third-color);
-  cursor: pointer;
-  font-weight: 500;
 }
 .detail-btn {
   background: transparent;
@@ -329,7 +354,7 @@ body {
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 0; /* each 24x24 button is its own spacing (WCAG 2.5.8 target size) */
   z-index: 9;
   max-height: 80vh; /* Add max height */
   overflow-y: auto; /* Add scrolling if needed */
@@ -346,25 +371,32 @@ body {
   border-radius: 3px;
 }
 
+/* 24x24 transparent hit area; the visible 3x12 bar is drawn by ::before,
+   right-aligned so it sits where the old bar was */
 .progress {
   display: block;
   border: none;
   padding: 0;
   flex-shrink: 0;
-  width: 3px;
-  height: 12px; /* Reduced height to fit more indicators */
-  background: rgba(255, 255, 255, 0.3);
+  width: 24px;
+  height: 24px;
+  background: transparent;
   position: relative;
   cursor: pointer;
 }
 
+.progress::before,
 .progress.active::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top: 6px;
+  right: 0;
+  width: 3px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.progress.active::after {
   background: var(--first-color);
   transform-origin: top;
   animation: progress 5s linear;
@@ -460,20 +492,6 @@ body {
   }
 }
 
-.loading {
-  color: white;
-  text-align: center;
-  padding: 20px;
-  font-size: 1.2em;
-}
-
-.error {
-  color: red;
-  text-align: center;
-  padding: 20px;
-  font-size: 1.2em;
-}
-
 /* Modal Dialog - Improved UI */
 .modal {
   display: none;
@@ -484,7 +502,6 @@ body {
   height: 100%;
   background-color: rgba(0, 0, 0, 0.85);
   z-index: 1000;
-  display: flex;
   align-items: center;
   justify-content: center;
   backdrop-filter: blur(5px);
@@ -645,26 +662,21 @@ body {
 }
 
 .map-button {
-  background-color: #4285F4;
+  background-color: #1A73E8; /* Google blue, darkened for 4.5:1 contrast with white text */
   color: white;
 }
 
 .map-button:hover {
-  background-color: #3367D6;
+  background-color: #1557B0;
 }
 
 .whatsapp-button {
-  background-color: #25D366;
+  background-color: #0A7C5A; /* WhatsApp green, darkened for 5.2:1 contrast with white text */
   color: white;
 }
 
 .whatsapp-button:hover {
-  background-color: #128C7E;
-}
-
-@keyframes modalFadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
+  background-color: #075E54;
 }
 
 /* Responsive adjustments for modal */
@@ -712,46 +724,6 @@ body {
   color: #fff;
 }
 
-.modal-details {
-  margin: 20px 0;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-}
-
-.modal-details h3 {
-  color: var(--third-color);
-  margin-bottom: 15px;
-  font-size: 20px;
-}
-
-.additional-info {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.additional-info h4 {
-  color: var(--third-color);
-  margin-bottom: 10px;
-  font-size: 18px;
-}
-
-.additional-info ul {
-  list-style: none;
-  padding: 0;
-}
-
-.additional-info li {
-  margin: 10px 0;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.additional-info strong {
-  margin-right: 10px;
-  color: white;
-}
-
 /* Modal Responsive */
 @media screen and (max-width: 768px) {
   .modal-content {
@@ -763,23 +735,6 @@ body {
   .modal-title {
     font-size: 24px;
   }
-  
-  .additional-info {
-    font-size: 14px;
-  }
-
-  .modal-details {
-    padding: 15px;
-  }
-  
-  .modal-details h3,
-  .additional-info h4 {
-    font-size: 16px;
-  }
-  
-  .additional-info li {
-    font-size: 14px;
-  }
 }
 
 .food-image {
@@ -788,95 +743,6 @@ body {
   display: block;
   margin: 0 auto;
   border-radius: 8px;
-}
-
-/* Updated Modal Order Section */
-.modal-order-section {
-  margin: 15px 0;
-  padding: 15px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-}
-
-.modal-order-section h3 {
-  font-size: 18px;
-  margin-bottom: 15px;
-  color: var(--third-color);
-}
-
-.merchant-partners,
-.direct-order {
-  margin-bottom: 20px;
-}
-
-.merchant-partners h4,
-.direct-order h4 {
-  font-size: 14px;
-  margin-bottom: 10px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.delivery-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-}
-
-.delivery-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 15px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  text-decoration: none;
-  color: white;
-  font-size: 14px;
-  transition: 0.3s;
-}
-
-.delivery-link:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
-}
-
-.delivery-link img,
-.delivery-link i {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
-.delivery-link.whatsapp {
-  background: #25D366;
-  color: white;
-}
-
-.delivery-link.whatsapp:hover {
-  background: #128C7E;
-}
-
-/* Responsive adjustments */
-@media screen and (max-width: 768px) {
-  .delivery-links {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .delivery-links {
-    grid-template-columns: 1fr;
-  }
-  
-  .delivery-link {
-    padding: 8px 12px;
-    font-size: 13px;
-  }
-}
-
-@keyframes modalFadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
 }
 
 .modal-close {
@@ -897,19 +763,6 @@ body {
   font-size: 32px;
   margin-bottom: 20px;
   color: var(--third-color);
-}
-
-.modal-image {
-  width: 100%;
-  max-height: 400px;
-  object-fit: contain;
-  margin-bottom: 20px;
-}
-
-.additional-info {
-  line-height: 1.6;
-  margin-bottom: 20px;
-  font-size: 16px;
 }
 
 /* Modern minimalist preloader styles */
@@ -942,10 +795,12 @@ body {
   position: absolute;
   bottom: -10px;
   left: 0;
-  width: 0;
+  width: 100%;
   height: 2px;
   background-color: #333;
-  animation: line-grow 2.5s infinite;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: line-grow 2.5s infinite; /* transform-only: runs on the compositor */
 }
 
 @keyframes pulse-minimal {
@@ -961,13 +816,13 @@ body {
 
 @keyframes line-grow {
   0% {
-    width: 0;
+    transform: scaleX(0);
   }
   50% {
-    width: 100%;
+    transform: scaleX(1);
   }
   100% {
-    width: 0;
+    transform: scaleX(0);
   }
 }
 
@@ -990,10 +845,11 @@ body {
 
 .horizontal-progress {
   height: 100%;
-  width: 0;
+  width: 100%;
   background-color: var(--first-color);
   border-radius: 3px;
-  transition: width 0.1s linear;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
 .slide.active ~ .horizontal-progress-container .horizontal-progress {
@@ -1002,10 +858,10 @@ body {
 
 @keyframes horizontalProgress {
   0% {
-    width: 0;
+    transform: scaleX(0);
   }
   100% {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 
@@ -1028,428 +884,53 @@ body {
   }
 }
 
-.modal-close:hover {
-  opacity: 1;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.modal-image-section {
-  grid-column: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.food-image {
-  width: 100%;
-  max-width: 250px;
-  height: auto;
-  border-radius: 10px;
-  object-fit: contain;
-  margin-bottom: 15px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-}
-
-.modal-info-section {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.food-details {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-  padding: 15px;
-  margin-bottom: 15px;
-}
-
-.food-details h3 {
-  font-size: 18px;
-  margin-top: 0;
-  margin-bottom: 10px;
-  color: var(--first-color);
-}
-
-.detail-item {
-  display: flex;
-  margin-bottom: 8px;
-}
-
-.detail-label {
-  font-weight: 500;
-  width: 120px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.detail-value {
-  flex: 1;
-}
-
-.location-section {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 10px;
-  padding: 15px;
-  margin-bottom: 15px;
-}
-
-.location-section h3 {
-  font-size: 18px;
-  margin-top: 0;
-  margin-bottom: 10px;
-  color: var(--first-color);
-}
-
-.action-buttons {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.action-button {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: all 0.3s;
-}
-
-.map-button {
-  background-color: #4285F4;
-  color: white;
-}
-
-.map-button:hover {
-  background-color: #3367D6;
-}
-
-.whatsapp-button {
-  background-color: #25D366;
-  color: white;
-}
-
-.whatsapp-button:hover {
-  background-color: #128C7E;
-}
-
-@keyframes modalFadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
-}
-
-/* Responsive adjustments for modal */
-@media screen and (max-width: 768px) {
-  .modal-content {
-    grid-template-columns: 1fr;
-    width: 95%;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 20px;
+/*========== Short phone screens (e.g. 320x568, 360x640, 375x667) ==========*/
+/* Without this the description/button ran under the Prev/Next controls */
+@media screen and (max-width: 595px) and (max-height: 740px) {
+  .slide-content {
+    margin: 0 auto; /* drop the 70px downward offset */
   }
-  
-  .modal-image-section, 
-  .modal-info-section {
-    grid-column: 1;
+  .animal-image {
+    width: 150px;
   }
-  
-  .food-image {
-    max-width: 200px;
-    margin-bottom: 10px;
+  .slide-category {
+    margin-top: 0;
   }
-  
-  .modal-title {
-    font-size: 20px;
-  }
-  
-  .food-details h3,
-  .location-section h3 {
-    font-size: 16px;
-  }
-}
-
-/* Header Section */
-.modal-header {
-  grid-column: 1 / -1; /* Span all columns */
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.modal-title {
-  font-size: 28px;
-  margin: 0;
-  color: #fff;
-}
-
-.modal-details {
-  margin: 20px 0;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-}
-
-.modal-details h3 {
-  color: var(--third-color);
-  margin-bottom: 15px;
-  font-size: 20px;
-}
-
-.additional-info {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.additional-info h4 {
-  color: var(--third-color);
-  margin-bottom: 10px;
-  font-size: 18px;
-}
-
-.additional-info ul {
-  list-style: none;
-  padding: 0;
-}
-
-.additional-info li {
-  margin: 10px 0;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.additional-info strong {
-  margin-right: 10px;
-  color: white;
-}
-
-/* Modal Responsive */
-@media screen and (max-width: 768px) {
-  .modal-content {
-    margin: 10% auto;
-    width: 95%;
-    padding: 15px;
-  }
-  
-  .modal-title {
-    font-size: 24px;
-  }
-  
-  .additional-info {
-    font-size: 14px;
-  }
-
-  .modal-details {
-    padding: 15px;
-  }
-  
-  .modal-details h3,
-  .additional-info h4 {
-    font-size: 16px;
-  }
-  
-  .additional-info li {
-    font-size: 14px;
-  }
-}
-
-.food-image {
-  max-width: 300px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  border-radius: 8px;
-}
-
-/* Updated Modal Order Section */
-.modal-order-section {
-  margin: 15px 0;
-  padding: 15px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-}
-
-.modal-order-section h3 {
-  font-size: 18px;
-  margin-bottom: 15px;
-  color: var(--third-color);
-}
-
-.merchant-partners,
-.direct-order {
-  margin-bottom: 20px;
-}
-
-.merchant-partners h4,
-.direct-order h4 {
-  font-size: 14px;
-  margin-bottom: 10px;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.delivery-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-}
-
-.delivery-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 15px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  text-decoration: none;
-  color: white;
-  font-size: 14px;
-  transition: 0.3s;
-}
-
-.delivery-link:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
-}
-
-.delivery-link img,
-.delivery-link i {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
-.delivery-link.whatsapp {
-  background: #25D366;
-  color: white;
-}
-
-.delivery-link.whatsapp:hover {
-  background: #128C7E;
-}
-
-/* Responsive adjustments */
-@media screen and (max-width: 768px) {
-  .delivery-links {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .delivery-links {
-    grid-template-columns: 1fr;
-  }
-  
-  .delivery-link {
-    padding: 8px 12px;
+  .slide-description {
     font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
   }
 }
 
-@keyframes modalFadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
-}
-
-.modal-close {
-  position: absolute;
-  right: 20px;
-  top: 10px;
-  font-size: 28px;
-  cursor: pointer;
-  color: #fff;
-  transition: color 0.3s;
-}
-
-.modal-close:hover {
-  color: var(--third-color);
-}
-
-.modal-title {
-  font-size: 32px;
-  margin-bottom: 20px;
-  color: var(--third-color);
-}
-
-.modal-image {
-  width: 100%;
-  max-height: 400px;
-  object-fit: contain;
-  margin-bottom: 20px;
-}
-
-.additional-info {
-  line-height: 1.6;
-  margin-bottom: 20px;
-  font-size: 16px;
-}
-
-/* Modern minimalist preloader styles */
-.preloader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #ffffff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  transition: opacity 0.5s ease-in-out;
-}
-
-.preloader-text {
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: 2.5rem;
-  font-weight: 300;
-  letter-spacing: 2px;
-  color: #333;
-  position: relative;
-  animation: pulse-minimal 2s infinite;
-}
-
-.preloader-text::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: #333;
-  animation: line-grow 2.5s infinite;
-}
-
-@keyframes pulse-minimal {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(0.98);
+/*========== Phones: delivery icons move to the top bar, next to the logo ==========*/
+/* On phones the vertical icon column overlapped the title and description text */
+@media screen and (max-width: 595px) {
+  .social-links {
+    top: 25px;
+    left: auto;
+    right: 20px;
+    transform: none;
+    flex-direction: row;
+    gap: 16px;
   }
 }
 
-@keyframes line-grow {
-  0% {
-    width: 0;
-  }
-  50% {
-    width: 100%;
-  }
-  100% {
-    width: 0;
+@media screen and (max-width: 359px) {
+  .slide-title[data-length="long"] {
+    font-size: 18px;
   }
 }
 
-.fade-out {
-  opacity: 0;
+/*========== Short landscape screens (e.g. 1024x600 netbooks/tablets) ==========*/
+/* Tall product photos pushed the button below the fold */
+@media screen and (min-width: 596px) and (max-height: 700px) {
+  .slide-content {
+    margin: 0 auto;
+  }
+  .animal-image {
+    width: 220px;
+  }
 }
 
 /*========== Keyboard focus ==========*/
@@ -1462,4 +943,60 @@ body {
   outline: 2px solid var(--first-color);
   outline-offset: 4px;
   opacity: 1;
+}
+
+/*========== 404 page (404.html) ==========*/
+.error-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.error-page .logo {
+  text-decoration: none;
+}
+
+.error-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  color: var(--first-color);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error-category {
+  opacity: 0.8;
+  transform: none;
+  visibility: visible;
+}
+
+.error-code {
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.error-content .detail-btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 595px) {
+  .error-page .logo {
+    left: 20px;
+    top: 25px;
+  }
+  .error-code {
+    font-size: 80px;
+  }
 }

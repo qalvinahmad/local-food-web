@@ -19,10 +19,13 @@ const showSlide = (index) => {
     // Reset horizontal progress bar animation
     const horizontalProgress = document.querySelector('.horizontal-progress');
     if (horizontalProgress) {
-        horizontalProgress.style.animation = 'none';
-        // Trigger reflow
-        void horizontalProgress.offsetWidth;
-        horizontalProgress.style.animation = 'horizontalProgress 5s linear forwards';
+        // Restart via the Web Animations API (no forced synchronous layout)
+        const running = horizontalProgress.getAnimations();
+        if (running.length) {
+            running.forEach(animation => { animation.cancel(); animation.play(); });
+        } else {
+            horizontalProgress.style.animation = 'horizontalProgress 5s linear forwards';
+        }
     }
     
     // Handle infinite loop
@@ -41,7 +44,20 @@ const showSlide = (index) => {
     if (currentProgressBars[currentSlide]) {
         currentProgressBars[currentSlide].classList.add('active');
     }
+
+    // Images of other slides are lazy-loaded; start fetching the neighbours now
+    // so they are ready before autoplay or the prev/next buttons reveal them.
+    warmSlide(currentSlide + 1);
+    warmSlide(currentSlide - 1);
 }
+
+// Switch a slide's lazy images to eager loading (wraps around like the slider)
+function warmSlide(index) {
+    const slide = slides[(index + slides.length) % slides.length];
+    slide.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+}
+
+const isModalOpen = () => modal.style.display === 'block';
 
 // Function to go to next slide
 const nextSlide = () => {
@@ -71,6 +87,7 @@ const stopAutoplay = () => {
 
 // Function to handle keyboard events
 const handleKeyPress = (e) => {
+    if (isModalOpen()) return; // arrows must not move the slider behind the dialog
     if (e.key === 'ArrowLeft') {
         prevSlide();
         stopAutoplay();
@@ -98,14 +115,6 @@ nextBtn.addEventListener('click', () => {
 // Add keyboard event listener
 document.addEventListener('keydown', handleKeyPress);
 
-// Start autoplay when page loads
-document.addEventListener('DOMContentLoaded', () => {
-    showSlide(0); // Ensure first slide is shown
-    startAutoplay();
-    checkTitleLength();
-    handleImageErrors(); // Tambahkan ini
-});
-
 // Optional: Pause autoplay when user hovers over slider
 const sliderContainer = document.querySelector('.slider-container');
 sliderContainer.addEventListener('mouseenter', stopAutoplay);
@@ -117,16 +126,42 @@ sliderContainer.addEventListener('mouseleave', () => {
 // Replace all modal-related code with this:
 const modal = document.getElementById('detailModal');
 const modalClose = document.querySelector('.modal-close');
+let modalOpener = null; // element to return focus to when the dialog closes
+
+const closeModal = () => {
+    modal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    if (modalOpener) modalOpener.focus();
+    modalOpener = null;
+    startAutoplay();
+};
+
+// Keep Tab / Shift+Tab inside the open dialog
+modal.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const focusables = [...modal.querySelectorAll('button, a[href]')];
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+    }
+});
 
 // Simple detail button click handler
 document.querySelectorAll('.detail-btn').forEach(btn => {
     btn.addEventListener('click', function() {
         const slide = this.closest('.slide');
         const title = slide.querySelector('.slide-title').textContent;
-        const imageSrc = slide.querySelector('.animal-image').src;
+        const slideImage = slide.querySelector('.animal-image');
+        const imageSrc = slideImage.currentSrc || slideImage.src;
         
         // Update modal content
         modal.querySelector('.modal-title').textContent = title;
+        modal.querySelector('.food-image').loading = 'eager';
         modal.querySelector('.food-image').src = imageSrc;
         modal.querySelector('.food-image').alt = title;
         
@@ -165,32 +200,22 @@ document.querySelectorAll('.detail-btn').forEach(btn => {
         }
         
         stopAutoplay();
+        modalOpener = this;
+        modalClose.focus();
     });
 });
 
 // Close modal
-modalClose.addEventListener('click', () => {
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-    startAutoplay();
-});
+modalClose.addEventListener('click', closeModal);
 
 // Close when clicking outside
 window.addEventListener('click', (e) => {
-    if (e.target === modal) {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-        startAutoplay();
-    }
+    if (e.target === modal) closeModal();
 });
 
 // Close with Escape key
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.style.display === 'block') {
-        modal.style.display = 'none';
-        document.body.style.overflow = 'auto';
-        startAutoplay();
-    }
+    if (e.key === 'Escape' && isModalOpen()) closeModal();
 });
 
 // Tambahkan fungsi untuk mendeteksi judul panjang
@@ -202,9 +227,6 @@ function checkTitleLength() {
     }
   });
 }
-
-// Panggil fungsi saat dokumen dimuat
-document.addEventListener('DOMContentLoaded', checkTitleLength);
 
 // Tambahkan fungsi untuk menangani gambar yang rusak
 function handleImageErrors() {

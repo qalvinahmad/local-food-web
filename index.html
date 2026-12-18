@@ -8,21 +8,23 @@
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://local-food-web-topaz.vercel.app/">
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
   <!--========== Open Graph / social preview ==========-->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jajan.cfd">
   <meta property="og:title" content="Jajan.cfd | Jajanan di Semarang">
   <meta property="og:description" content="Katalog 20 jajanan khas Semarang dengan harga, jam buka, lokasi dan kontak WhatsApp.">
   <meta property="og:url" content="https://local-food-web-topaz.vercel.app/">
-  <meta property="og:image" content="https://local-food-web-topaz.vercel.app/assets/images/bg-1.jpg">
+  <meta property="og:image" content="https://local-food-web-topaz.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lumpia khas Semarang">
   <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
-  <!--========== Google Fonts (Poppins) ==========-->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap">
-  <!--========== Remixicon (pinned v4.2.0) ==========-->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!--========== Self-hosted Poppins (regular weight preloaded) ==========-->
+  <link rel="preload" href="./assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!--========== Main style sheet ==========-->
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
@@ -40,14 +42,21 @@
     <div class="slider">
       <!--========== Slide 1 ===========-->
       <div class="slide active">
-        <div class="slide-img" style="background-image: url('assets/images/bg-1.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-1.avif">
+            <img class="slide-bg" src="assets/images/bg-1.webp" alt="" width="600" height="400" fetchpriority="high" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Sambel Korek</h1>
-            <img src="assets/images/animal-1.png" alt="Sambel Korek" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-1-400.avif 400w, assets/images/animal-1-612.avif 612w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-1-400.webp" srcset="assets/images/animal-1-400.webp 400w, assets/images/animal-1-612.webp 612w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Sambel Korek" class="animal-image" width="612" height="408" decoding="async">
+            </picture>
             <p class="slide-description">Nikmati ayam goreng renyah dengan sambel korek pedas yang memanjakan lidah. Setiap gigitan menawarkan rasa pedas yang berpadu sempurna dengan kelembutan ayamnya!</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -56,14 +65,21 @@
 
       <!--========== Slide 2 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-2.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-2.avif">
+            <img class="slide-bg" src="assets/images/bg-2.webp" alt="" width="612" height="344" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Tahu Susu</h1>
-            <img src="assets/images/animal-2.png" alt="Tahu Susu" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-2-400.avif 400w, assets/images/animal-2-612.avif 612w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-2-400.webp" srcset="assets/images/animal-2-400.webp 400w, assets/images/animal-2-612.webp 612w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Tahu Susu" class="animal-image" width="612" height="408" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Tahu dengan tekstur lembut dan rasa susu yang khas, dibuat dengan susu murni berkualitas tinggi. Tahu ini memiliki rasa yang gurih dan creamy, sangat cocok dijadikan camilan sehat.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -72,14 +88,21 @@
 
       <!--========== Slide 3 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-3.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-3.avif">
+            <img class="slide-bg" src="assets/images/bg-3.webp" alt="" width="612" height="408" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Sambel Pecel</h1>
-            <img src="assets/images/animal-3.png" alt="Sambel Pecel" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-3-400.avif 400w, assets/images/animal-3-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-3-400.webp" srcset="assets/images/animal-3-400.webp 400w, assets/images/animal-3-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Sambel Pecel" class="animal-image" width="800" height="670" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Sambal berbahan dasar kacang tanah yang dihaluskan dengan berbagai bumbu seperti cabai, daun jeruk, dan gula merah. Cocok untuk pelengkap sayuran rebus dan gorengan.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -88,14 +111,21 @@
 
       <!--========== Slide 4 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-4.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-4.avif">
+            <img class="slide-bg" src="assets/images/bg-4.webp" alt="" width="612" height="459" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Bandeng Presto</h1>
-            <img src="assets/images/animal-4.png" alt="Bandeng Presto" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-4-400.avif 400w, assets/images/animal-4-715.avif 715w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-4-400.webp" srcset="assets/images/animal-4-400.webp 400w, assets/images/animal-4-715.webp 715w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Bandeng Presto" class="animal-image" width="715" height="708" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Ikan bandeng yang dimasak dengan metode presto sehingga durinya menjadi lunak dan bisa dimakan. Dibumbui dengan rempah-rempah khas yang meresap hingga ke dalam daging ikan.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -104,14 +134,21 @@
 
       <!--========== Slide 5 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-5.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-5.avif">
+            <img class="slide-bg" src="assets/images/bg-5.webp" alt="" width="259" height="194" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Dimsum</h1>
-            <img src="assets/images/animal-5.png" alt="Dimsum" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-5-400.avif 400w, assets/images/animal-5-781.avif 781w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-5-400.webp" srcset="assets/images/animal-5-400.webp 400w, assets/images/animal-5-781.webp 781w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Dimsum" class="animal-image" width="781" height="710" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Hidangan khas Tiongkok yang terdiri dari berbagai jenis makanan seperti siomay, pangsit, dan bakpao. Biasanya disajikan dengan teh sebagai makanan ringan</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -120,14 +157,21 @@
 
       <!--========== Slide 6 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-6.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-6.avif">
+            <img class="slide-bg" src="assets/images/bg-6.webp" alt="" width="640" height="359" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Wingko Babat</h1>
-            <img src="assets/images/animal-6.png" alt="Wingko Babat" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-6-400.avif 400w, assets/images/animal-6-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-6-400.webp" srcset="assets/images/animal-6-400.webp 400w, assets/images/animal-6-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Wingko Babat" class="animal-image" width="800" height="427" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Kue tradisional yang terbuat dari kelapa muda, tepung ketan, dan gula. Memiliki tekstur kenyal dan rasa manis gurih yang khas, sangat cocok untuk oleh-oleh.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -136,14 +180,21 @@
 
       <!--========== Slide 7 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-7.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-7.avif">
+            <img class="slide-bg" src="assets/images/bg-7.webp" alt="" width="720" height="404" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Bubur Tahu</h1>
-            <img src="assets/images/animal-7.png" alt="Bubur Tahu" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-7-400.avif 400w, assets/images/animal-7-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-7-400.webp" srcset="assets/images/animal-7-400.webp 400w, assets/images/animal-7-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Bubur Tahu" class="animal-image" width="800" height="576" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">tahu yang disajikan dalam kuah kaldu hangat dengan bumbu sederhana. Biasanya ditambahkan daun bawang, kecap, dan sedikit sambal untuk memberi rasa.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -152,14 +203,21 @@
 
       <!--========== Slide 8 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-8.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-8.avif">
+            <img class="slide-bg" src="assets/images/bg-8.webp" alt="" width="1280" height="848" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Egg Roll</h1>
-            <img src="assets/images/animal-8.png" alt="Egg Roll" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-8-400.avif 400w, assets/images/animal-8-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-8-400.webp" srcset="assets/images/animal-8-400.webp 400w, assets/images/animal-8-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Egg Roll" class="animal-image" width="800" height="526" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Kue kering berbentuk gulungan yang terbuat dari telur, tepung terigu, dan gula. Memiliki tekstur renyah dan rasa manis yang pas, sangat cocok untuk camilan atau oleh-oleh khas Semarang.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -168,14 +226,21 @@
 
       <!--========== Slide 9 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-9.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-9.avif">
+            <img class="slide-bg" src="assets/images/bg-9.webp" alt="" width="612" height="459" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Es Gempol Pleret</h1>
-            <img src="assets/images/animal-9.png" alt="Es Gempol Pleret" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-9-400.avif 400w, assets/images/animal-9-632.avif 632w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-9-400.webp" srcset="assets/images/animal-9-400.webp 400w, assets/images/animal-9-632.webp 632w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Es Gempol Pleret" class="animal-image" width="632" height="395" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Cookies dengan bentuk bulat pipih yang terbuat dari tepung berkualitas tinggi. Rasanya manis dan teksturnya renyah, merupakan salah satu oleh-oleh modern khas Semarang yang populer.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -184,14 +249,21 @@
 
       <!--========== Slide 10 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-10.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-10.avif">
+            <img class="slide-bg" src="assets/images/bg-10.webp" alt="" width="1200" height="672" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Lumpia Pak Ngadi</h1>
-            <img src="assets/images/animal-10.png" alt="Lumpia Pak Ngadi" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-10-400.avif 400w, assets/images/animal-10-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-10-400.webp" srcset="assets/images/animal-10-400.webp 400w, assets/images/animal-10-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Lumpia Pak Ngadi" class="animal-image" width="800" height="533" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Lumpia legendaris dengan isian rebung, telur, dan udang yang dibungkus dengan kulit lumpia tipis renyah. Disajikan dengan saus kacang dan cabai yang menambah kelezatannya.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -200,14 +272,21 @@
 
       <!--========== Slide 11 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-11.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-11.avif">
+            <img class="slide-bg" src="assets/images/bg-11.webp" alt="" width="636" height="318" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Nasi Ayam</h1>
-            <img src="assets/images/animal-11.png" alt="Nasi Ayam" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-11-400.avif 400w, assets/images/animal-11-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-11-400.webp" srcset="assets/images/animal-11-400.webp 400w, assets/images/animal-11-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Nasi Ayam" class="animal-image" width="800" height="534" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Nasi dengan potongan ayam yang dimasak dengan bumbu khas, disajikan dengan kuah kaldu gurih. Dilengkapi dengan telur dan sayuran, menjadikannya hidangan yang mengenyangkan.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -216,14 +295,21 @@
 
       <!--========== Slide 12 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-12.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-12.avif">
+            <img class="slide-bg" src="assets/images/bg-12.webp" alt="" width="626" height="416" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Mie Kopyok</h1>
-            <img src="assets/images/animal-12.png" alt="Mie Kopyok" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-12-400.avif 400w, assets/images/animal-12-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-12-400.webp" srcset="assets/images/animal-12-400.webp 400w, assets/images/animal-12-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Mie Kopyok" class="animal-image" width="800" height="666" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Mie dengan kuah bening segar yang disajikan dengan tauge, tahu, dan kerupuk. Dinamakan kopyok karena cara penyajiannya yang dikopyok (dikocok) terlebih dahulu.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -232,14 +318,21 @@
 
       <!--========== Slide 13 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-13.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-13.avif">
+            <img class="slide-bg" src="assets/images/bg-13.webp" alt="" width="1200" height="672" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Soto Bangkong</h1>
-            <img src="assets/images/animal-13.png" alt="Soto Bangkong" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-13-400.avif 400w, assets/images/animal-13-600.avif 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-13-400.webp" srcset="assets/images/animal-13-400.webp 400w, assets/images/animal-13-600.webp 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Soto Bangkong" class="animal-image" width="600" height="448" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Soto legendaris dengan kuah bening yang kaya rempah, berisi suwiran ayam, tauge, dan bihun. Disajikan dengan sambal dan kecap, menjadi favorit warga Semarang sejak lama.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -248,14 +341,21 @@
 
       <!--========== Slide 14 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-14.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-14.avif">
+            <img class="slide-bg" src="assets/images/bg-14.webp" alt="" width="1280" height="853" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Kopi Tarik Ungaran</h1>
-            <img src="assets/images/animal-14.png" alt="Kopi Tarik Ungaran" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-14-400.avif 400w, assets/images/animal-14-600.avif 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-14-400.webp" srcset="assets/images/animal-14-400.webp 400w, assets/images/animal-14-600.webp 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Kopi Tarik Ungaran" class="animal-image" width="600" height="451" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Minuman kopi khas dengan teknik penyajian yang unik, dituangkan berulang kali untuk menghasilkan lapisan busa yang creamy. Memiliki rasa kopi yang kuat dengan sentuhan manis yang pas.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -264,14 +364,21 @@
 
       <!--========== Slide 15 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-17.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-17.avif">
+            <img class="slide-bg" src="assets/images/bg-17.webp" alt="" width="990" height="659" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Ainun Cake</h1>
-            <img src="assets/images/animal-15.png" alt="Ainun Cake" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-15-400.avif 400w, assets/images/animal-15-600.avif 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-15-400.webp" srcset="assets/images/animal-15-400.webp 400w, assets/images/animal-15-600.webp 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Ainun Cake" class="animal-image" width="600" height="467" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Cake modern dengan berbagai varian rasa yang lembut dan moist. Dibuat dengan bahan berkualitas dan resep khusus, menjadi salah satu oleh-oleh favorit dari Semarang.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -280,14 +387,21 @@
 
       <!--========== Slide 16 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-16.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-16.avif">
+            <img class="slide-bg" src="assets/images/bg-16.webp" alt="" width="915" height="717" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Garang Asem Bumbung</h1>
-            <img src="assets/images/animal-16.png" alt="Garang Asem Bumbung" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-16-400.avif 400w, assets/images/animal-16-800.avif 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-16-400.webp" srcset="assets/images/animal-16-400.webp 400w, assets/images/animal-16-800.webp 800w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Garang Asem Bumbung" class="animal-image" width="800" height="487" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Masakan tradisional berbahan dasar ayam yang dimasak dalam bumbung bambu dengan bumbu asam pedas. Memiliki aroma khas dan rasa yang kompleks dari perpaduan santan dan asam.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -296,14 +410,21 @@
 
       <!--========== Slide 17 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-15.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-15.avif">
+            <img class="slide-bg" src="assets/images/bg-15.webp" alt="" width="1920" height="1278" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Nasi Goreng Babat</h1>
-            <img src="assets/images/animal-17.png" alt="Nasi Goreng Babat" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-17-400.avif 400w, assets/images/animal-17-611.avif 611w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-17-400.webp" srcset="assets/images/animal-17-400.webp 400w, assets/images/animal-17-611.webp 611w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Nasi Goreng Babat" class="animal-image" width="611" height="408" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">nasi goreng khas Semarang yang menggunakan babat sapi sebagai bahan utamanya. Babat dimasak hingga empuk dan dipadukan dengan nasi, bumbu rempah, serta tambahan seperti telur dan sayuran.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -312,14 +433,21 @@
 
       <!--========== Slide 18 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-18.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-18.avif">
+            <img class="slide-bg" src="assets/images/bg-18.webp" alt="" width="275" height="183" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Kue Mochi</h1>
-            <img src="assets/images/animal-18.png" alt="Kue Mochi" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-18-400.avif 400w, assets/images/animal-18-600.avif 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-18-400.webp" srcset="assets/images/animal-18-400.webp 400w, assets/images/animal-18-600.webp 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Kue Mochi" class="animal-image" width="600" height="346" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Kue dengan tekstur kenyal dari tepung ketan yang diisi dengan kacang tanah giling dan gula. Dibalut dengan tepung kanji agar tidak lengket, memberikan sensasi lembut saat dimakan.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -328,14 +456,21 @@
 
       <!--========== Slide 19 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-19.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-19.avif">
+            <img class="slide-bg" src="assets/images/bg-19.webp" alt="" width="910" height="607" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Tahu Petis</h1>
-            <img src="assets/images/animal-19.png" alt="Tahu Petis" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-19-400.avif 400w, assets/images/animal-19-478.avif 478w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-19-400.webp" srcset="assets/images/animal-19-400.webp 400w, assets/images/animal-19-478.webp 478w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Tahu Petis" class="animal-image" width="478" height="464" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Tahu goreng yang disajikan dengan saus petis, yaitu saus kental berwarna hitam yang terbuat dari fermentasi udang atau ikan. Rasanya gurih dan sedikit manis.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -344,14 +479,21 @@
 
       <!--========== Slide 20 ==========-->
       <div class="slide">
-        <div class="slide-img" style="background-image: url('assets/images/bg-20.jpg');">
+        <div class="slide-img">
+          <picture>
+            <source type="image/avif" srcset="assets/images/bg-20.avif">
+            <img class="slide-bg" src="assets/images/bg-20.webp" alt="" width="282" height="179" loading="lazy" decoding="async">
+          </picture>
           <div class="slide-overlay"></div>
         </div>
         <div class="slide-inner">
           <div class="slide-content">
             <div class="slide-category">Jajanan di Semarang</div>
             <h1 class="slide-title">Kue Sagon</h1>
-            <img src="assets/images/animal-20.png" alt="Kue Sagon" class="animal-image">
+            <picture>
+              <source type="image/avif" srcset="assets/images/animal-20-400.avif 400w, assets/images/animal-20-600.avif 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px">
+              <img src="assets/images/animal-20-400.webp" srcset="assets/images/animal-20-400.webp 400w, assets/images/animal-20-600.webp 600w" sizes="(max-width: 595px) 200px, (max-width: 850px) 250px, (max-width: 990px) 500px, 300px" alt="Kue Sagon" class="animal-image" width="600" height="471" loading="lazy" decoding="async">
+            </picture>
             <p class="slide-description">Kue tradisional yang terbuat dari parutan kelapa dan tepung ketan, dipanggang hingga kering dan renyah. Memiliki aroma wangi dan rasa manis yang pas.</p>
             <button type="button" class="detail-btn">SELENGKAPNYA</button>
           </div>
@@ -361,15 +503,15 @@
 
     <!--========== Social media links ==========-->
     <div class="social-links">
-      <a href="https://gofood.co.id" target="_blank" rel="noopener noreferrer" aria-label="Pesan lewat GoFood"><img src="assets/icons/gofood-icon.png" alt="GoFood" width="24" height="24"></a>
-      <a href="https://food.grab.com" target="_blank" rel="noopener noreferrer" aria-label="Pesan lewat GrabFood"><img src="assets/icons/grabfood-icon.png" alt="GrabFood" width="24" height="24"></a>
-      <a href="https://shopee.co.id/food" target="_blank" rel="noopener noreferrer" aria-label="Pesan lewat ShopeeFood"><img src="assets/icons/shopeefood-icons.png" alt="ShopeeFood" width="24" height="24"></a>
+      <a href="https://gofood.co.id" target="_blank" rel="noopener noreferrer" aria-label="Pesan lewat GoFood"><img src="assets/icons/gofood.webp" alt="GoFood" width="24" height="24"></a>
+      <a href="https://food.grab.com" target="_blank" rel="noopener noreferrer" aria-label="Pesan lewat GrabFood"><img src="assets/icons/grabfood.webp" alt="GrabFood" width="24" height="24"></a>
+      <a href="https://shopee.co.id/food" target="_blank" rel="noopener noreferrer" aria-label="Pesan lewat ShopeeFood"><img src="assets/icons/shopeefood.webp" alt="ShopeeFood" width="24" height="24"></a>
     </div>
 
     <!--========== Slider left/right arrow navigation ==========-->
     <div class="navigation">
-      <button type="button" class="nav-btn prev-btn" aria-label="Slide sebelumnya"><i class="ri-arrow-left-s-line" aria-hidden="true"></i> Prev</button>
-      <button type="button" class="nav-btn next-btn" aria-label="Slide berikutnya">Next <i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+      <button type="button" class="nav-btn prev-btn" aria-label="Prev, slide sebelumnya"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"/></svg> Prev</button>
+      <button type="button" class="nav-btn next-btn" aria-label="Next, slide berikutnya">Next <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"/></svg></button>
     </div>
 
     <!--========== Slide visibility indicator bars for each slide ==========-->
@@ -392,7 +534,7 @@
       </div>
 
       <div class="modal-image-section">
-        <img src="assets/images/animal-1.png" alt="" class="food-image">
+        <img src="assets/images/animal-1-400.webp" alt="" class="food-image" width="400" height="267" loading="lazy" decoding="async">
       </div>
 
       <div class="modal-info-section">
@@ -421,10 +563,10 @@
 
           <div class="action-buttons">
             <a href="#" class="action-button map-button map-link" target="_blank" rel="noopener noreferrer">
-              <i class="ri-map-pin-line" aria-hidden="true"></i> Lihat Peta
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 20.8995L16.9497 15.9497C19.6834 13.2161 19.6834 8.78392 16.9497 6.05025C14.2161 3.31658 9.78392 3.31658 7.05025 6.05025C4.31658 8.78392 4.31658 13.2161 7.05025 15.9497L12 20.8995ZM12 23.7279L5.63604 17.364C2.12132 13.8492 2.12132 8.15076 5.63604 4.63604C9.15076 1.12132 14.8492 1.12132 18.364 4.63604C21.8787 8.15076 21.8787 13.8492 18.364 17.364L12 23.7279ZM12 13C13.1046 13 14 12.1046 14 11C14 9.89543 13.1046 9 12 9C10.8954 9 10 9.89543 10 11C10 12.1046 10.8954 13 12 13ZM12 15C9.79086 15 8 13.2091 8 11C8 8.79086 9.79086 7 12 7C14.2091 7 16 8.79086 16 11C16 13.2091 14.2091 15 12 15Z"/></svg> Lihat Peta
             </a>
             <a href="#" class="action-button whatsapp-button whatsapp" target="_blank" rel="noopener noreferrer">
-              <i class="ri-whatsapp-line" aria-hidden="true"></i> WhatsApp
+              <svg class="icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.25361 18.4944L7.97834 18.917C9.18909 19.623 10.5651 20 12.001 20C16.4193 20 20.001 16.4183 20.001 12C20.001 7.58172 16.4193 4 12.001 4C7.5827 4 4.00098 7.58172 4.00098 12C4.00098 13.4363 4.37821 14.8128 5.08466 16.0238L5.50704 16.7478L4.85355 19.1494L7.25361 18.4944ZM2.00516 22L3.35712 17.0315C2.49494 15.5536 2.00098 13.8345 2.00098 12C2.00098 6.47715 6.47813 2 12.001 2C17.5238 2 22.001 6.47715 22.001 12C22.001 17.5228 17.5238 22 12.001 22C10.1671 22 8.44851 21.5064 6.97086 20.6447L2.00516 22ZM8.39232 7.30833C8.5262 7.29892 8.66053 7.29748 8.79459 7.30402C8.84875 7.30758 8.90265 7.31384 8.95659 7.32007C9.11585 7.33846 9.29098 7.43545 9.34986 7.56894C9.64818 8.24536 9.93764 8.92565 10.2182 9.60963C10.2801 9.76062 10.2428 9.95633 10.125 10.1457C10.0652 10.2428 9.97128 10.379 9.86248 10.5183C9.74939 10.663 9.50599 10.9291 9.50599 10.9291C9.50599 10.9291 9.40738 11.0473 9.44455 11.1944C9.45903 11.25 9.50521 11.331 9.54708 11.3991C9.57027 11.4368 9.5918 11.4705 9.60577 11.4938C9.86169 11.9211 10.2057 12.3543 10.6259 12.7616C10.7463 12.8783 10.8631 12.9974 10.9887 13.108C11.457 13.5209 11.9868 13.8583 12.559 14.1082L12.5641 14.1105C12.6486 14.1469 12.692 14.1668 12.8157 14.2193C12.8781 14.2457 12.9419 14.2685 13.0074 14.2858C13.0311 14.292 13.0554 14.2955 13.0798 14.2972C13.2415 14.3069 13.335 14.2032 13.3749 14.1555C14.0984 13.279 14.1646 13.2218 14.1696 13.2222V13.2238C14.2647 13.1236 14.4142 13.0888 14.5476 13.097C14.6085 13.1007 14.6691 13.1124 14.7245 13.1377C15.2563 13.3803 16.1258 13.7587 16.1258 13.7587L16.7073 14.0201C16.8047 14.0671 16.8936 14.1778 16.8979 14.2854C16.9005 14.3523 16.9077 14.4603 16.8838 14.6579C16.8525 14.9166 16.7738 15.2281 16.6956 15.3913C16.6406 15.5058 16.5694 15.6074 16.4866 15.6934C16.3743 15.81 16.2909 15.8808 16.1559 15.9814C16.0737 16.0426 16.0311 16.0714 16.0311 16.0714C15.8922 16.159 15.8139 16.2028 15.6484 16.2909C15.391 16.428 15.1066 16.5068 14.8153 16.5218C14.6296 16.5313 14.4444 16.5447 14.2589 16.5347C14.2507 16.5342 13.6907 16.4482 13.6907 16.4482C12.2688 16.0742 10.9538 15.3736 9.85034 14.402C9.62473 14.2034 9.4155 13.9885 9.20194 13.7759C8.31288 12.8908 7.63982 11.9364 7.23169 11.0336C7.03043 10.5884 6.90299 10.1116 6.90098 9.62098C6.89729 9.01405 7.09599 8.4232 7.46569 7.94186C7.53857 7.84697 7.60774 7.74855 7.72709 7.63586C7.85348 7.51651 7.93392 7.45244 8.02057 7.40811C8.13607 7.34902 8.26293 7.31742 8.39232 7.30833Z"/></svg> WhatsApp
             </a>
           </div>
         </div>
@@ -433,7 +575,7 @@
   </div>
 
   <!--========== Scripts ==========-->
-  <script src="assets/js/modalData.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/modalData.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>
