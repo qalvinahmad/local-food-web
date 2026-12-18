@@ -716,6 +716,7 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
+  padding-right: 48px; /* keep long titles clear of the absolutely positioned close button */
 }
 
 .modal-title {
