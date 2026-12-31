@@ -40,3 +40,9 @@ To add a dish, add an entry to `modalData.js` and a card in `index.html`.
 
 - [Documentation](docs/README.md): features, platforms and how to try it
 - [Changelog](CHANGELOG.md): what changed and when
+
+## License
+
+The code is available under the [MIT License](LICENSE).
+
+The license does not cover third-party files in this repository: the food photos, the fonts, and the GoFood, GrabFood and ShopeeFood logos, which belong to their owners.
